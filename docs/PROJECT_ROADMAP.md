@@ -15,9 +15,9 @@ This distinction keeps the initial release focused: V1.0 supports Mode 1, where 
 | Milestone | Name | Main outcome | Current status |
 |---|---|---|---|
 | M0 | Architecture baseline | Agreed architecture, provider boundaries, operating modes, and initial security design | Complete |
-| M1 | Project foundation | Repository, TypeScript/Worker tooling, contracts, health route, tests, CI and reproducible setup | In progress — CI workflow committed; lockfile and GitHub Actions run evidence remain pending |
-| M2 | Core API | Secure request pipeline, validation, CORS, Turnstile, abuse controls, idempotency and normalized responses | In progress — initial request parsing, validation and CORS code is committed; security controls remain |
-| M3 | Google provider | Authenticated Apps Script integration, Sheets persistence and MailApp notifications | Not started |
+| M1 | Project foundation | Repository, TypeScript/Worker tooling, contracts, health route, tests, CI and reproducible setup | Blocked from closure — lockfile and successful local/GitHub CI evidence still required from a real install/run |
+| M2 | Core API | Secure request pipeline, validation, CORS, Turnstile, abuse controls, idempotency and normalized responses | In progress — Turnstile verifier, KV rate-limit helper and initial D1 idempotency/audit schema committed; route integration, atomic controls, tests and full idempotency remain |
+| M3 | Google provider | Authenticated Apps Script integration, Sheets persistence and MailApp notifications | Started — Apps Script receiver draft and setup/signature documentation committed; Worker signer/adapter, tests and deployment remain |
 | M4 | Cloudflare provider | D1 persistence and Resend notification adapter | Not started |
 | M5 | Admin control plane | Cloudflare Access-protected administration, provider selection, validation and audit history | Not started |
 | M6 | V1.0 release readiness | Portfolio integration, staging E2E tests, security review, monitoring, runbooks and production acceptance | Not started |
