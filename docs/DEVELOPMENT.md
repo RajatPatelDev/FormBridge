@@ -80,8 +80,8 @@ The health route is a liveness check only. It does not yet verify D1, Google App
 
 ## Current limitations
 
-- The public submission endpoint is not implemented.
-- Provider adapters are not implemented.
+- The submission route performs request parsing and validation but does not persist submissions yet.
+- Google and Cloudflare provider adapters are not implemented.
 - D1 has not been provisioned or bound.
 - No production secrets or provider credentials should be added yet.
 - Deployment is intentionally deferred until the integration and security milestones are complete.
