@@ -85,3 +85,10 @@ The health route is a liveness check only. It does not yet verify D1, Google App
 - D1 has not been provisioned or bound.
 - No production secrets or provider credentials should be added yet.
 - Deployment is intentionally deferred until the integration and security milestones are complete.
+
+
+## Continuous integration
+
+A GitHub Actions workflow is defined at `.github/workflows/ci.yml`. It runs `npm run check` on pushes and pull requests targeting `main` and `feat/project-foundation`.
+
+The workflow currently uses `npm install` because the repository lockfile is still pending. After committing the verified `package-lock.json`, update CI to use `npm ci`.
