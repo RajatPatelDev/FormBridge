@@ -15,7 +15,7 @@ This distinction keeps the initial release focused: V1.0 supports Mode 1, where 
 | Milestone | Name | Main outcome | Current status |
 |---|---|---|---|
 | M0 | Architecture baseline | Agreed architecture, provider boundaries, operating modes, and initial security design | Complete |
-| M1 | Project foundation | Repository, TypeScript/Worker tooling, contracts, health route, tests, CI and reproducible setup | In progress — local setup and initial checks have been performed; lockfile and CI evidence remain to be recorded |
+| M1 | Project foundation | Repository, TypeScript/Worker tooling, contracts, health route, tests, CI and reproducible setup | In progress — CI workflow committed; lockfile and GitHub Actions run evidence remain pending |
 | M2 | Core API | Secure request pipeline, validation, CORS, Turnstile, abuse controls, idempotency and normalized responses | In progress — initial request parsing, validation and CORS code is committed; security controls remain |
 | M3 | Google provider | Authenticated Apps Script integration, Sheets persistence and MailApp notifications | Not started |
 | M4 | Cloudflare provider | D1 persistence and Resend notification adapter | Not started |
