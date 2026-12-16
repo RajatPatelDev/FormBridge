@@ -1,0 +1,43 @@
+name: FormBridge CI
+
+on:
+  push:
+    branches:
+      - main
+      - feat/project-foundation
+  pull_request:
+    branches:
+      - main
+      - feat/project-foundation
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formbridge-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: TypeScript and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # A lockfile is still pending from the first local install. npm install
+      # keeps CI executable until the verified package-lock.json is committed.
+      # Once the lockfile exists, replace this with npm ci for reproducibility.
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run TypeScript checks and unit tests
+        run: npm run check
