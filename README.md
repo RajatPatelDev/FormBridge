@@ -39,6 +39,7 @@ See [Local Development](docs/DEVELOPMENT.md) for prerequisites, installation, qu
 
 ## Documentation
 
+- [Code Guide — source explanations and learning notes](docs/CODE_GUIDE.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [API specification](docs/API_SPECIFICATION.md)
 - [Security model](docs/SECURITY.md)
