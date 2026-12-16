@@ -306,3 +306,27 @@ For every new source file or significant function:
 7. Rerun type-checks and tests; record only results actually observed.
 
 Avoid commenting every obvious line. Good comments teach intent and important constraints without obscuring the code.
+
+
+## 3.8 .github/workflows/ci.yml — Continuous integration
+
+**Purpose:** Run the project's automated quality checks on pushes and pull requests targeting main or feat/project-foundation.
+
+**Workflow trigger**
+- The push trigger validates commits added to the selected development branches.
+- The pull_request trigger validates proposed changes before merge.
+- The concurrency group cancels an older in-progress run for the same workflow/ref so obsolete checks do not consume runner time.
+
+**Permissions**
+- The workflow requests only contents: read. It does not need repository write access to install packages or run tests.
+
+**Job: quality**
+1. Checks out the repository.
+2. Installs Node.js 22.
+3. Uses npm's cache to speed up dependency installation.
+4. Installs dependencies.
+5. Runs npm run check, which runs TypeScript type-checking followed by the Vitest unit tests.
+
+**Current reproducibility limitation:** package-lock.json has not yet been committed. The workflow temporarily uses npm install so CI can run before the lockfile is available. After the first verified local dependency installation, commit package-lock.json and change this step to npm ci. npm ci uses the exact dependency tree recorded by the lockfile and is preferred for reproducible CI.
+
+**Security note:** Third-party GitHub Actions should be reviewed and pinned to immutable commit SHAs before treating the workflow as hardened production CI. The current workflow uses the vendor-maintained v4 major tags and is an initial CI foundation, not a complete supply-chain security policy.
