@@ -6,6 +6,10 @@
 - **Release Candidate:** Feature complete with verification and unresolved issues documented.
 - **Production Release:** Acceptance criteria, security review, operational readiness, and deployment verification complete.
 
+## Milestone count
+
+FormBridge V1.0 contains **7 planned milestones (M0–M6)**. M0 is the architecture baseline; M1–M6 deliver and verify V1.0. **M7 (Mode 2 automatic fallback) is a post-V1.0 enhancement**, not part of the V1.0 milestone count. See [Project Roadmap](PROJECT_ROADMAP.md) for the milestone overview, detailed goals, completion gates, and future work.
+
 ## Milestones
 
 ### M0 — Architecture baseline
@@ -21,8 +25,8 @@
 - [x] Add shared provider-neutral API contracts.
 - [x] Add initial health endpoint.
 - [x] Add baseline unit tests.
-- [ ] Install dependencies and generate lockfile.
-- [ ] Run type-check and tests in a local environment.
+- [ ] Commit the dependency lockfile generated from the verified local install.
+- [ ] Record successful local type-check and test results for the current branch.
 - [ ] Add CI workflow and validate it on GitHub.
 
 ### M2 — Core API
@@ -31,7 +35,8 @@
 - [ ] Turnstile verification.
 - [x] CORS origin allowlist (initial implementation).
 - [ ] Rate and abuse controls.
-- [ ] Idempotency and normalized error responses.
+- [ ] Durable idempotency and complete normalized error handling.
+- [ ] Correlation IDs and safe operational logging.
 
 ### M3 — Google provider
 - [ ] Apps Script project and deployment.
@@ -76,3 +81,10 @@
 - [x] Add meaningful inline comments and function documentation to source modules.
 - [x] Maintain docs/CODE_GUIDE.md as the code-by-code learning reference.
 - [ ] Update the code guide whenever implementation changes.
+
+
+## Roadmap maintenance
+
+- The authoritative milestone overview and completion gates are maintained in [docs/PROJECT_ROADMAP.md](PROJECT_ROADMAP.md).
+- Update both this checklist and the roadmap whenever scope or milestone status changes.
+- Do not mark a milestone complete based only on committed code; attach verification evidence.
