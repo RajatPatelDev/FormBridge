@@ -31,7 +31,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       # A lockfile is still pending from the first local install. npm install
       # keeps CI executable until the verified package-lock.json is committed.
