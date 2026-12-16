@@ -34,6 +34,20 @@ describe("POST /v1/submissions request handling", () => {
     expect((await response.json()).error.code).toBe("UNSUPPORTED_MEDIA_TYPE");
   });
 
+
+  it("rejects media types that merely begin with application/json", async () => {
+    const request = new Request("https://formbridge.test/v1/submissions", {
+      method: "POST",
+      headers: { "Content-Type": "application/jsonp" },
+      body: JSON.stringify(validPayload)
+    });
+
+    const response = await worker.fetch(request);
+
+    expect(response.status).toBe(415);
+    expect((await response.json()).error.code).toBe("UNSUPPORTED_MEDIA_TYPE");
+  });
+
   it("rejects malformed JSON", async () => {
     const request = new Request("https://formbridge.test/v1/submissions", {
       method: "POST",
