@@ -330,3 +330,77 @@ Avoid commenting every obvious line. Good comments teach intent and important co
 **Current reproducibility limitation:** package-lock.json has not yet been committed. The workflow temporarily uses npm install so CI can run before the lockfile is available. After the first verified local dependency installation, commit package-lock.json and change this step to npm ci. npm ci uses the exact dependency tree recorded by the lockfile and is preferred for reproducible CI.
 
 **Security note:** Third-party GitHub Actions should be reviewed and pinned to immutable commit SHAs before treating the workflow as hardened production CI. The current workflow uses the vendor-maintained v4 major tags and is an initial CI foundation, not a complete supply-chain security policy.
+
+
+## 3.9 apps/api/src/lib/turnstile.ts — Turnstile Siteverify client
+
+**Purpose:** Verify a browser-provided Turnstile token on the server.
+
+- The secret key is read from Worker environment bindings, never from browser input.
+- The module posts the token to Cloudflare Siteverify using form-encoded data.
+- It optionally validates the returned hostname and action.
+- It uses a five-second timeout and fails closed when verification is unavailable.
+- It returns a small typed result rather than exposing provider error details.
+
+**Important:** This module is not yet wired into the public request route. Turnstile cannot be considered enforced until route integration, configuration, and tests are complete.
+
+## 3.10 apps/api/src/lib/rate-limit.ts — KV-backed abuse friction
+
+**Purpose:** Apply a per-client, fixed-window request limit using a Cloudflare KV binding.
+
+- The client address is hashed before it is used as a KV key.
+- The raw address is not persisted.
+- The key includes a time window and expires automatically.
+- The initial policy is five submissions per ten-minute window.
+
+**Important consistency limitation:** Cloudflare KV is eventually consistent and read/increment/write is not atomic. Concurrent requests can exceed the threshold. This is best-effort abuse friction, not a strict security quota. For strict enforcement use a Durable Object or a dedicated rate-limiting facility. This helper is not yet wired into the route.
+
+## 3.11 migrations/0001_control_plane.sql — Operational metadata schema
+
+**idempotency_records**
+- Stores a hash of the caller's idempotency key, a request fingerprint, processing state, cached response and expiry.
+- Unique key constraint prevents two records with the same hashed key.
+- Expiry index supports cleanup.
+- The schema is a foundation; transactional claim/replay logic and retention cleanup still need implementation.
+
+**admin_audit_events**
+- Stores actor subject, action, target, outcome and limited metadata.
+- Does not include provider secrets or submission message contents.
+- The admin API and verified identity layer are not yet implemented.
+
+## 3.12 providers/google-apps-script/Code.gs — Google provider receiver
+
+**Purpose:** Receive signed Worker-to-Google requests, validate them again, append submissions to Google Sheets, and attempt owner email notification.
+
+**doPost(event)**
+1. Reads and bounds the raw JSON body.
+2. Parses an envelope containing timestamp, nonce, signature and payload.
+3. Loads the shared HMAC secret and spreadsheet ID from Script Properties.
+4. Rejects stale timestamps and malformed nonce/signature values.
+5. Recomputes HMAC-SHA256 over timestamp + nonce + canonical payload JSON.
+6. Compares signatures using a constant-time comparison loop.
+7. Uses ScriptCache and ScriptLock as best-effort replay friction.
+8. Validates all submission fields again.
+9. Appends the submission to Sheets before attempting email.
+10. Records whether notification delivery succeeded.
+
+**doGet()**
+- Returns a minimal service identity response. It does not expose sheet contents.
+
+**validatePayload(value)**
+- Rejects arrays, unexpected keys, wrong types, and invalid field lengths.
+
+**getOrCreateSheet(spreadsheet)**
+- Creates the configured sheet and header row when absent.
+
+**buildNotificationHtml / escapeHtml**
+- Builds a notification email and escapes visitor-supplied content before inserting it into HTML.
+
+**safeSubject**
+- Removes line breaks and control characters to reduce email header injection risk.
+
+**Security limitations requiring review**
+- Apps Script web app event objects do not expose arbitrary HTTP request headers; the signature is therefore carried in a JSON envelope.
+- ScriptCache replay protection is best-effort and not a durable transactional nonce store.
+- The Worker-side HMAC signer and provider adapter are not yet implemented, so this receiver cannot yet be called successfully by FormBridge.
+- Google account deployment, Script Properties, quotas, spreadsheet permissions, and integration tests remain pending.
