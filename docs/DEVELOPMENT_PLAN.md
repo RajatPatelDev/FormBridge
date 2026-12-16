@@ -32,17 +32,17 @@ FormBridge V1.0 contains **7 planned milestones (M0–M6)**. M0 is the architect
 ### M2 — Core API
 - [x] Runtime request validation (initial rules implemented; further hardening remains).
 - [x] Request-size and content-type enforcement.
-- [ ] Turnstile verification.
+- [x] Add server-side Turnstile verifier (route integration and tests pending).
 - [x] CORS origin allowlist (initial implementation).
-- [ ] Rate and abuse controls.
-- [ ] Durable idempotency and complete normalized error handling.
+- [x] Add KV-backed rate-limit helper (route integration and strict atomic enforcement remain pending).
+- [x] Add initial D1 idempotency/audit schema (transactional claim/replay implementation remains pending).
 - [ ] Correlation IDs and safe operational logging.
 
 ### M3 — Google provider
-- [ ] Apps Script project and deployment.
-- [ ] HMAC authentication and replay protection.
-- [ ] Google Sheets persistence.
-- [ ] MailApp notification handling.
+- [x] Add initial Apps Script receiver source and setup guide (deployment pending).
+- [x] Add receiver-side HMAC verification and best-effort replay check (Worker signer/interoperability tests pending).
+- [x] Add receiver-side Google Sheets append implementation (integration verification pending).
+- [x] Add receiver-side MailApp notification attempt and status recording (integration verification pending).
 - [ ] Integration and quota tests.
 
 ### M4 — Cloudflare provider
