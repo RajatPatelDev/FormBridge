@@ -2,14 +2,11 @@ import { createCorsHeaders, getAllowedOrigins, isOriginAllowed, type CorsEnviron
 import { errorResponse, successResponse } from "./lib/http";
 import { MAX_REQUEST_BYTES, validateSubmission } from "./lib/validation";
 
-/** Public API version returned in every normalized response. */
-const API_VERSION = "1.0";
-
 /**
  * Cloudflare Worker bindings and environment variables used by the API.
  * ALLOWED_ORIGINS is a comma-separated list of exact browser origins.
  */
-interface Env extends CorsEnvironment {}
+type Env = CorsEnvironment;
 
 /**
  * Adds headers without changing the response body or status.
