@@ -1,6 +1,6 @@
 {
   "name": "formbridge",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Provider-independent form submission API with configurable Google and Cloudflare providers.",
   "type": "module",
