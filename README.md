@@ -6,7 +6,8 @@ FormBridge is a provider-independent form submission API designed to connect web
 
 ## Project status
 
-**Current phase:** Architecture and project foundation  
+**Current phase:** Project foundation  
+**Package version:** 0.1.0 (pre-release)  
 **Target release:** V1.0.0  
 **Release status:** Not production-ready; integrations and security controls are not yet implemented or verified.
 
@@ -32,13 +33,9 @@ The public website will use one stable API endpoint regardless of which submissi
 6. Secrets stay in platform secret stores, never in source control or browser code.
 7. Tests and deployment evidence are required before a production release.
 
-## Repository structure
+## Local development
 
-The repository will evolve incrementally. The initial foundation will contain the API application, shared contracts, provider adapters, database migrations, tests, and operational documentation.
-
-## Development
-
-Requirements and setup instructions will be added with the project foundation. Do not deploy this repository as a production contact service yet.
+See [Local Development](docs/DEVELOPMENT.md) for prerequisites, installation, quality checks, and running the Worker locally.
 
 ## Documentation
 
