@@ -6,7 +6,7 @@ FormBridge is a provider-independent form submission API designed to connect web
 
 ## Project status
 
-**Current phase:** Project foundation  
+**Current phase:** Project foundation and core API request pipeline  
 **Package version:** 0.1.0 (pre-release)  
 **Target release:** V1.0.0  
 **Release status:** Not production-ready; integrations and security controls are not yet implemented or verified.
