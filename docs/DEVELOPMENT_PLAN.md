@@ -26,10 +26,10 @@
 - [ ] Add CI workflow and validate it on GitHub.
 
 ### M2 — Core API
-- [ ] Runtime request validation.
-- [ ] Request-size and content-type enforcement.
+- [x] Runtime request validation (initial rules implemented; further hardening remains).
+- [x] Request-size and content-type enforcement.
 - [ ] Turnstile verification.
-- [ ] CORS origin allowlist.
+- [x] CORS origin allowlist (initial implementation).
 - [ ] Rate and abuse controls.
 - [ ] Idempotency and normalized error responses.
 
@@ -69,3 +69,10 @@
 - Do not enable paid services without explicit approval.
 - Do not claim tests pass unless they have actually been run.
 - Keep the main branch stable; develop in feature branches and merge through reviewed pull requests.
+
+
+## Learning documentation standard
+
+- [x] Add meaningful inline comments and function documentation to source modules.
+- [x] Maintain docs/CODE_GUIDE.md as the code-by-code learning reference.
+- [ ] Update the code guide whenever implementation changes.
