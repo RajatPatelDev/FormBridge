@@ -18,7 +18,12 @@ function withHeaders(response: Response, additionalHeaders: Headers): Response {
 }
 
 async function handleSubmission(request: Request): Promise<Response> {
-  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+  const mediaType = request.headers.get("content-type")
+    ?.split(";")[0]
+    ?.trim()
+    .toLowerCase();
+
+  if (mediaType !== "application/json") {
     return errorResponse(
       415,
       "UNSUPPORTED_MEDIA_TYPE",
